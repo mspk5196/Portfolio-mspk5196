@@ -23,7 +23,7 @@ export const stats = [
   { value: '128K+', label: 'Daily API Calls' },
   { value: '2,315+', label: 'Students + Staff Managed' },
   { value: '₹1.74 Cr+', label: 'Fee Transactions' },
-  { value: '6', label: 'Live Systems & Apps' },
+  { value: '7', label: 'Live Systems & Apps' },
 ]
 
 export const skillsCategories = [
@@ -76,6 +76,26 @@ export const tickerItems = [
 export const projects = [
   {
     id: 1,
+    key: 'hms-hrms',
+    featured: true,
+    category: 'Healthcare / HMS & HRMS Platform',
+    title: 'Hospital Management System (HMS / HRMS)',
+    subtitle: 'Full-stack healthcare ERP integrating clinical workflows, pharmacy POS, biometric attendance, duty rosters & statutory payroll',
+    period: 'Jul 2026 – Nov 2026',
+    link: null,
+    status: 'Production (Live)',
+    tags: ['React 19', 'Vite 8', 'Express 5', 'MySQL 8', 'React Native', 'Docker', 'FastAPI', 'OR-Tools', 'eSSL / ZKTeco'],
+    metrics: ['Clinical + Pharmacy + HR + Payroll', 'Biometric Hardware Bridge', 'EPF / ESI Statutory Compliance', '4-Category Shift Roster Engine'],
+    bullets: [
+      'Engineered an end-to-end HMS & HRMS covering patient master index, OPD queues, consultations/prescriptions, inpatient bed/ward allocation, admissions/discharges, and visiting doctor payouts.',
+      'Built pharmacy inventory with batch/expiry tracking, POS billing, and unified payment receipts across cash, UPI, card, and insurance.',
+      'Developed HR lifecycle, KYC document uploads, bulk Excel import/export, and a 4-category shift & weekly duty roster engine with effective-dated timings, duty transfers, and shift swaps.',
+      'Built a local BiometricConnector bridge to sync punch logs from on-premise eSSL/ZKTeco terminals (TCP/IP port 4370) over HTTPS with punch deduplication and overnight shift pairing.',
+      'Automated monthly statutory payroll (Basic/HRA split, LOP, allowances, EPF/ESI compliance, locked payroll runs, printable payslips, and Excel export) secured by compact JWT, dynamic RBAC, rate limiting, and audit logs.',
+    ],
+  },
+  {
+    id: 2,
     key: 'mspk-cloud',
     featured: true,
     category: 'Personal / Cloud Infrastructure',
@@ -93,7 +113,7 @@ export const projects = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     key: 'school-erp',
     featured: true,
     category: 'Client Platform / Administration & Finance',
@@ -114,7 +134,7 @@ export const projects = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     key: 'task-app',
     featured: true,
     category: 'Enterprise / Multi-Tenant Platform',
@@ -136,7 +156,7 @@ export const projects = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     key: 'auth-service',
     featured: true,
     category: 'Production Platform / Authentication Infrastructure',
@@ -154,7 +174,7 @@ export const projects = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     key: 'academic-mgmt',
     featured: false,
     category: 'Institutional Platform',
@@ -171,7 +191,7 @@ export const projects = [
     ],
   },
   {
-    id: 6,
+    id: 7,
     key: 'cctv-ai',
     featured: false,
     category: 'AI & Machine Learning Prototype',
@@ -188,7 +208,7 @@ export const projects = [
     ],
   },
   {
-    id: 7,
+    id: 8,
     key: 'dialcare',
     featured: false,
     category: 'Mobile Application',

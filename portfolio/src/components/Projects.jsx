@@ -125,14 +125,14 @@ export default function Projects() {
   }
 
   const featuredCount   = projects.filter((p) => p.featured).length
-  const enterpriseCount = projects.filter((p) => ['school-erp', 'task-app', 'academic-mgmt'].includes(p.key)).length
+  const enterpriseCount = projects.filter((p) => ['hms-hrms', 'school-erp', 'task-app', 'academic-mgmt'].includes(p.key)).length
   const cloudCount      = projects.filter((p) => ['mspk-cloud', 'auth-service'].includes(p.key)).length
   const mobileAiCount   = projects.filter((p) => ['cctv-ai', 'dialcare'].includes(p.key)).length
 
   const filteredProjects = projects.filter((p) => {
     if (filter === 'all') return true
     if (filter === 'featured') return p.featured
-    if (filter === 'enterprise') return ['school-erp', 'task-app', 'academic-mgmt'].includes(p.key)
+    if (filter === 'enterprise') return ['hms-hrms', 'school-erp', 'task-app', 'academic-mgmt'].includes(p.key)
     if (filter === 'cloud') return ['mspk-cloud', 'auth-service'].includes(p.key)
     if (filter === 'mobile-ai') return ['cctv-ai', 'dialcare'].includes(p.key)
     return true
@@ -168,7 +168,7 @@ export default function Projects() {
               className={`filter-btn ${filter === 'enterprise' ? 'active' : ''}`}
               onClick={() => applyFilter('enterprise')}
             >
-              Multi-Tenant & ERP ({enterpriseCount})
+              Enterprise & ERP ({enterpriseCount})
             </button>
             <button
               className={`filter-btn ${filter === 'cloud' ? 'active' : ''}`}
