@@ -6,6 +6,7 @@ export const meta = {
   role:        'Software Engineer',
   tagline:     'Building & Deploying Scalable Production Systems',
   tagline2:    'Multi-Tenant Architecture · System Design · Fullstack & DevOps',
+  desc:        'Building scalable, high-performance production software — from multi-tenant backends and mobile apps to automated CI/CD deployments.',
   summary:     'Pre-final year Artificial Intelligence and Data Science undergraduate with hands-on experience building and deploying production systems. Independently built 4 production systems, including a multi-tenant task management platform handling 128,000+ daily API calls for 347 users across 3 organizations, and a self-published authentication-as-a-service npm package powering SSO for multiple production applications. Proficient in Node.js, React, React Native, PostgreSQL/MySQL, Docker, and Jenkins CI/CD, with experience in system design, RBAC/ACL security, and multi-tenant architecture.',
   location:    'Erode, Tamil Nadu, India',
   email:       'praneshkarthims@gmail.com',
@@ -22,7 +23,7 @@ export const stats = [
   { value: '128K+', label: 'Daily API Calls' },
   { value: '2,315+', label: 'Students + Staff Managed' },
   { value: '₹1.74 Cr+', label: 'Fee Transactions' },
-  { value: '4', label: 'Production Systems' },
+  { value: '6', label: 'Live Systems & Apps' },
 ]
 
 export const skillsCategories = [
@@ -80,13 +81,13 @@ export const projects = [
     category: 'Personal / Cloud Infrastructure',
     title: 'MSPK Cloud Storage',
     subtitle: 'Self-hosted privacy-focused cloud storage platform with AES-256-CTR encryption',
-    period: 'Jun 2026 – Present (In Development)',
-    link: 'https://mspkapps.in',
-    status: 'In Development (3+ months)',
+    period: 'Jun 2026 – Dec 2026',
+    link: 'https://mystor.mspkapps.in',
+    status: 'Production Deployed',
     tags: ['React', 'React Native', 'Go', 'Wails v2', 'AES-256-CTR', 'MSPK Auth SSO', 'Android / iOS'],
     metrics: ['Zero-knowledge client encryption', 'Self-hosted on user hardware', 'Cross-platform Desktop & Mobile'],
     bullets: [
-      'Founded and developed a self-hosted cloud storage platform, in development for 3+ months ahead of launch, keeping files on users’ own hardware.',
+      'Founded and developed a self-hosted cloud storage platform keeping files on users’ own hardware.',
       'Created an AES-256-CTR encryption model and specified the desktop Storage Connector architecture using Go + Wails v2.',
       'Directed development of a React dashboard and companion Android/iOS app, connected to MSPK Auth Service for single sign-on.',
     ],
@@ -131,7 +132,7 @@ export const projects = [
       'Engineered 4 workflow types — direct assignment, sequential packages, recurring schedules, and task-bidding — plus a leaderboard scoring engine.',
       'Developed the REST API using Node.js/Express/MySQL and a React + Vite admin portal, with CI/CD pipelines via Docker and Jenkins.',
       'Launched a React Native mobile companion with FCM notifications and Google OAuth SSO for Android and iOS.',
-      'Instrumented an API analytics dashboard monitoring 128,000+ daily calls across 4 organizations and 347 users at 98.8% reliability.',
+      'Instrumented an API analytics dashboard monitoring 128,000+ daily calls across 3 organizations and 347 users at 98.8% reliability.',
     ],
   },
   {

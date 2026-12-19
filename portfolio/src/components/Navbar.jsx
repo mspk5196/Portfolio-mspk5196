@@ -4,6 +4,15 @@ import resumePdf from '../assets/PRANESH KARTHI M S.pdf'
 import { meta } from '../data'
 import { GithubIcon, LinkedinIcon, DownloadIcon } from './icons'
 
+const NAV_SECTIONS = [
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
+  { id: 'terminal', label: 'Terminal' },
+  { id: 'contact', label: 'Contact' },
+]
+
 const SunIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="5"/>
@@ -23,14 +32,37 @@ const MoonIcon = () => (
 export default function Navbar({ theme, toggleTheme }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeId, setActiveId] = useState('')
   const close = () => setOpen(false)
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40)
     }
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  /* ── Scroll-spy for active navigation link ── */
+  useEffect(() => {
+    const elements = NAV_SECTIONS
+      .map((s) => document.getElementById(s.id))
+      .filter(Boolean)
+    if (!elements.length) return
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id)
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    )
+    elements.forEach((el) => obs.observe(el))
+    return () => obs.disconnect()
   }, [])
 
   return (
@@ -46,12 +78,16 @@ export default function Navbar({ theme, toggleTheme }) {
 
         {/* Desktop links */}
         <div className="navbar-links">
-          <a href="#about" className="nav-link">About</a>
-          <a href="#skills" className="nav-link">Skills</a>
-          <a href="#projects" className="nav-link">Projects</a>
-          <a href="#education" className="nav-link">Education</a>
-          <a href="#terminal" className="nav-link">Terminal</a>
-          <a href="#contact" className="nav-link">Contact</a>
+          {NAV_SECTIONS.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className={`nav-link${activeId === s.id ? ' active' : ''}`}
+              aria-current={activeId === s.id ? 'true' : undefined}
+            >
+              {s.label}
+            </a>
+          ))}
         </div>
 
         {/* Right actions */}
@@ -75,13 +111,19 @@ export default function Navbar({ theme, toggleTheme }) {
             <DownloadIcon size={14} />
             <span>Resume</span>
           </a>
-          <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
           <button
             className={`hamburger ${open ? 'open' : ''}`}
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle Navigation Menu"
+            aria-expanded={open}
           >
             <span/><span/><span/>
           </button>
@@ -90,12 +132,16 @@ export default function Navbar({ theme, toggleTheme }) {
 
       {/* Mobile menu */}
       <div className={`mobile-menu ${open ? 'open' : ''}`}>
-        <a href="#about" className="mobile-link" onClick={close}>About</a>
-        <a href="#skills" className="mobile-link" onClick={close}>Skills</a>
-        <a href="#projects" className="mobile-link" onClick={close}>Projects</a>
-        <a href="#education" className="mobile-link" onClick={close}>Education</a>
-        <a href="#terminal" className="mobile-link" onClick={close}>Interactive Terminal</a>
-        <a href="#contact" className="mobile-link" onClick={close}>Contact</a>
+        {NAV_SECTIONS.map((s) => (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            className={`mobile-link${activeId === s.id ? ' active' : ''}`}
+            onClick={close}
+          >
+            {s.id === 'terminal' ? 'Interactive Terminal' : s.label}
+          </a>
+        ))}
         <a
           href={resumePdf}
           download="PRANESH_KARTHI_M_S_Resume.pdf"

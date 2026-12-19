@@ -2157,3 +2157,145 @@
   }
 }
 
+
+/* ════════════════════════════════════════════════════════
+   UI/UX POLISH — Scroll-spy, Scrolled Nav, A11y & Light Terminal
+   ════════════════════════════════════════════════════════ */
+.navbar.scrolled {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  box-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.18);
+}
+
+.nav-link.active {
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.mobile-link.active {
+  color: var(--accent);
+  background: var(--accent-bg);
+  font-weight: 600;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 650px) {
+  .hero-float-badge {
+    display: none;
+  }
+}
+
+/* Improved contrast on muted metadata */
+.proj-period,
+.contact-location,
+.footer-copy,
+.footer-location {
+  opacity: 0.78;
+}
+
+/* Keyboard focus accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Light-mode cohesive terminal theme */
+:root[data-theme="light"] .terminal-window {
+  background: #ffffff;
+  border: 1px solid var(--border-bright);
+  box-shadow: 0 18px 44px -12px rgba(9, 7, 15, 0.12);
+}
+
+:root[data-theme="light"] .terminal-header {
+  background: #f5f3fa;
+  border-bottom-color: var(--border);
+}
+
+:root[data-theme="light"] .terminal-title {
+  color: #52496b;
+}
+
+:root[data-theme="light"] .terminal-clear-btn {
+  border-color: var(--border-bright);
+  color: #52496b;
+}
+
+:root[data-theme="light"] .terminal-clear-btn:hover {
+  color: var(--text-h);
+  border-color: var(--accent);
+}
+
+:root[data-theme="light"] .terminal-line.system { color: #0369a1; }
+:root[data-theme="light"] .terminal-line.user { color: #15803d; }
+:root[data-theme="light"] .terminal-line.output { color: #2d2640; }
+:root[data-theme="light"] .terminal-line.error { color: #b91c1c; }
+
+:root[data-theme="light"] .terminal-input-row {
+  background: #faf9fd;
+  border-top-color: var(--border);
+}
+
+:root[data-theme="light"] .prompt-label {
+  color: var(--accent);
+}
+
+:root[data-theme="light"] .terminal-input {
+  color: var(--text-h);
+}
+
+:root[data-theme="light"] .terminal-input::placeholder {
+  color: #8b82a3;
+}
+
+:root[data-theme="light"] .terminal-presets {
+  background: #f5f3fa;
+  border-top-color: var(--border);
+}
+
+:root[data-theme="light"] .presets-label {
+  color: #52496b;
+}
+
+:root[data-theme="light"] .preset-chip {
+  background: #ffffff;
+  border-color: var(--border-bright);
+  color: #2d2640;
+}
+
+:root[data-theme="light"] .preset-chip:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticker-track,
+  .orbit-1,
+  .orbit-2,
+  .badge-1,
+  .badge-2,
+  .badge-3,
+  .hero-badge-dot,
+  .scroll-wheel,
+  .status-indicator-live,
+  .eyebrow-line,
+  .accent-gradient {
+    animation: none !important;
+  }
+
+  .section-head,
+  .skill-card,
+  .project-card,
+  .edu-card {
+    transition: none !important;
+  }
+}

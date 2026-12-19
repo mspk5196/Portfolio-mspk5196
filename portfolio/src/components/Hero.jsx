@@ -5,13 +5,41 @@ import resumePdf from '../assets/PRANESH KARTHI M S.pdf'
 import { meta } from '../data'
 import { GithubIcon, LinkedinIcon, WebsiteIcon, MailIcon, DownloadIcon } from './icons'
 
-export default function Hero() {
+export default function Hero({ theme = 'dark' }) {
   const canvasRef = useRef(null)
   const mouseRef  = useRef({ x: 0, y: 0 })
+  const matsRef   = useRef(null)
+
+  /* ── Sync Three.js colors with active theme ── */
+  useEffect(() => {
+    const mats = matsRef.current
+    if (!mats) return
+    if (theme === 'light') {
+      mats.purple.color.setHex(0x8b2cf5)
+      mats.purple.opacity = 0.28
+      mats.cyan.color.setHex(0x0891b2)
+      mats.cyan.opacity = 0.28
+      mats.violet.color.setHex(0x6d28d9)
+      mats.violet.opacity = 0.24
+      mats.particles.color.setHex(0x7c3aed)
+      mats.particles.opacity = 0.45
+    } else {
+      mats.purple.color.setHex(0xc084fc)
+      mats.purple.opacity = 0.55
+      mats.cyan.color.setHex(0x22d3ee)
+      mats.cyan.opacity = 0.5
+      mats.violet.color.setHex(0x7c3aed)
+      mats.violet.opacity = 0.55
+      mats.particles.color.setHex(0xc084fc)
+      mats.particles.opacity = 0.6
+    }
+  }, [theme])
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     /* ── Three.js Scene ── */
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
@@ -23,24 +51,25 @@ export default function Hero() {
     const camera = new THREE.PerspectiveCamera(50, canvas.clientWidth / canvas.clientHeight, 0.1, 200)
     camera.position.z = 18
 
-    /* ── Materials ── */
-    const matPurple = new THREE.MeshBasicMaterial({ color: 0xc084fc, wireframe: true })
-    const matCyan   = new THREE.MeshBasicMaterial({ color: 0x22d3ee, wireframe: true })
-    const matViolet = new THREE.MeshBasicMaterial({ color: 0x7c3aed, wireframe: true })
+    /* ── Theme-aware Materials ── */
+    const isLight = theme === 'light'
+    const matPurple = new THREE.MeshBasicMaterial({ color: isLight ? 0x8b2cf5 : 0xc084fc, wireframe: true, transparent: true, opacity: isLight ? 0.28 : 0.55 })
+    const matCyan   = new THREE.MeshBasicMaterial({ color: isLight ? 0x0891b2 : 0x22d3ee, wireframe: true, transparent: true, opacity: isLight ? 0.28 : 0.5 })
+    const matViolet = new THREE.MeshBasicMaterial({ color: isLight ? 0x6d28d9 : 0x7c3aed, wireframe: true, transparent: true, opacity: isLight ? 0.24 : 0.55 })
 
     /* ── Floating Shapes ── */
     const shapes = []
     const config = [
-      { geo: new THREE.IcosahedronGeometry(1.4, 1),   mat: matPurple, pos: [-8,  3, -5] },
-      { geo: new THREE.OctahedronGeometry(1.1, 0),    mat: matCyan,   pos: [ 9,  4, -8] },
-      { geo: new THREE.TorusGeometry(1.2, 0.35, 8,16),mat: matViolet, pos: [-6, -4, -6] },
-      { geo: new THREE.IcosahedronGeometry(0.8, 1),   mat: matCyan,   pos: [ 7, -3, -4] },
-      { geo: new THREE.TetrahedronGeometry(0.9, 0),   mat: matPurple, pos: [-3,  6, -9] },
-      { geo: new THREE.OctahedronGeometry(0.6, 0),    mat: matCyan,   pos: [ 4,  6, -7] },
-      { geo: new THREE.TorusGeometry(0.7, 0.25, 6,12),mat: matPurple, pos: [-9, -1, -10] },
-      { geo: new THREE.IcosahedronGeometry(0.5, 0),   mat: matViolet, pos: [ 2, -6, -6] },
-      { geo: new THREE.TetrahedronGeometry(0.6, 0),   mat: matCyan,   pos: [-5,  1, -12] },
-      { geo: new THREE.OctahedronGeometry(0.45, 0),   mat: matPurple, pos: [ 11, -5, -12] },
+      { geo: new THREE.IcosahedronGeometry(1.4, 1),    mat: matPurple, pos: [-8,  3, -5] },
+      { geo: new THREE.OctahedronGeometry(1.1, 0),     mat: matCyan,   pos: [ 9,  4, -8] },
+      { geo: new THREE.TorusGeometry(1.2, 0.35, 8,16), mat: matViolet, pos: [-6, -4, -6] },
+      { geo: new THREE.IcosahedronGeometry(0.8, 1),    mat: matCyan,   pos: [ 7, -3, -4] },
+      { geo: new THREE.TetrahedronGeometry(0.9, 0),    mat: matPurple, pos: [-3,  6, -9] },
+      { geo: new THREE.OctahedronGeometry(0.6, 0),     mat: matCyan,   pos: [ 4,  6, -7] },
+      { geo: new THREE.TorusGeometry(0.7, 0.25, 6,12), mat: matPurple, pos: [-9, -1, -10] },
+      { geo: new THREE.IcosahedronGeometry(0.5, 0),    mat: matViolet, pos: [ 2, -6, -6] },
+      { geo: new THREE.TetrahedronGeometry(0.6, 0),    mat: matCyan,   pos: [-5,  1, -12] },
+      { geo: new THREE.OctahedronGeometry(0.45, 0),    mat: matPurple, pos: [ 11, -5, -12] },
     ]
 
     config.forEach(({ geo, mat, pos }) => {
@@ -63,22 +92,27 @@ export default function Hero() {
     }
     const particleGeo = new THREE.BufferGeometry()
     particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    const particleMat = new THREE.PointsMaterial({ color: 0xc084fc, size: 0.06, transparent: true, opacity: 0.6 })
+    const particleMat = new THREE.PointsMaterial({ color: isLight ? 0x7c3aed : 0xc084fc, size: 0.06, transparent: true, opacity: isLight ? 0.45 : 0.6 })
     const particles   = new THREE.Points(particleGeo, particleMat)
     scene.add(particles)
+
+    matsRef.current = { purple: matPurple, cyan: matCyan, violet: matViolet, particles: particleMat }
 
     /* ── Mouse tracking ── */
     const handleMouse = (e) => {
       mouseRef.current.x = (e.clientX / window.innerWidth  - 0.5) * 2
       mouseRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2
     }
-    window.addEventListener('mousemove', handleMouse)
+    if (!prefersReducedMotion) {
+      window.addEventListener('mousemove', handleMouse)
+    }
 
     /* ── Resize ── */
     const handleResize = () => {
       renderer.setSize(canvas.clientWidth, canvas.clientHeight)
       camera.aspect = canvas.clientWidth / canvas.clientHeight
       camera.updateProjectionMatrix()
+      if (prefersReducedMotion) renderer.render(scene, camera)
     }
     window.addEventListener('resize', handleResize)
 
@@ -93,35 +127,40 @@ export default function Hero() {
     /* ── Animation Loop ── */
     let animId
     const clock = new THREE.Clock()
-    const animate = () => {
-      animId = requestAnimationFrame(animate)
-      if (!isVisible) return
-
-      const t = clock.getElapsedTime()
-
-      shapes.forEach((mesh) => {
-        mesh.rotation.x += mesh.userData.speed.x
-        mesh.rotation.y += mesh.userData.speed.y
-        mesh.rotation.z += mesh.userData.speed.z
-        mesh.position.y += Math.sin(t * mesh.userData.floatSpeed + mesh.userData.floatPhase) * 0.003
-      })
-
-      particles.rotation.y = t * 0.02
-
-      // Smooth camera follow mouse
-      camera.position.x += (mouseRef.current.x * 2  - camera.position.x) * 0.04
-      camera.position.y += (-mouseRef.current.y * 1.5 - camera.position.y) * 0.04
-      camera.lookAt(scene.position)
-
+    if (prefersReducedMotion) {
       renderer.render(scene, camera)
+    } else {
+      const animate = () => {
+        animId = requestAnimationFrame(animate)
+        if (!isVisible) return
+
+        const t = clock.getElapsedTime()
+
+        shapes.forEach((mesh) => {
+          mesh.rotation.x += mesh.userData.speed.x
+          mesh.rotation.y += mesh.userData.speed.y
+          mesh.rotation.z += mesh.userData.speed.z
+          mesh.position.y += Math.sin(t * mesh.userData.floatSpeed + mesh.userData.floatPhase) * 0.003
+        })
+
+        particles.rotation.y = t * 0.02
+
+        // Smooth camera follow mouse
+        camera.position.x += (mouseRef.current.x * 2  - camera.position.x) * 0.04
+        camera.position.y += (-mouseRef.current.y * 1.5 - camera.position.y) * 0.04
+        camera.lookAt(scene.position)
+
+        renderer.render(scene, camera)
+      }
+      animate()
     }
-    animate()
 
     return () => {
-      cancelAnimationFrame(animId)
+      if (animId) cancelAnimationFrame(animId)
       window.removeEventListener('mousemove', handleMouse)
       window.removeEventListener('resize', handleResize)
       if (heroEl) heroObserver.disconnect()
+      matsRef.current = null
       renderer.dispose()
     }
   }, [])

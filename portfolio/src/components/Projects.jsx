@@ -2,12 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import { projects } from '../data'
 import { ExternalLinkIcon } from './icons'
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, instant }) {
   const ref = useRef(null)
-  const [vis, setVis] = useState(false)
+  const [vis, setVis] = useState(instant)
   const [expanded, setExpanded] = useState(project.featured)
 
   useEffect(() => {
+    if (instant) {
+      setVis(true)
+      return
+    }
     const el = ref.current
     if (!el) return
     const obs = new IntersectionObserver(
@@ -21,14 +25,14 @@ function ProjectCard({ project, index }) {
     )
     obs.observe(el)
     return () => obs.disconnect()
-  }, [])
+  }, [instant])
 
   return (
     <article
       ref={ref}
       className={`project-card ${project.featured ? 'featured' : ''} ${vis ? 'visible' : ''}`}
       style={{
-        transitionDelay: vis ? '0ms' : `${index * 50}ms`,
+        transitionDelay: vis || instant ? '0ms' : `${index * 50}ms`,
       }}
     >
       <div className="proj-card-top">
@@ -100,6 +104,7 @@ export default function Projects() {
   const headRef = useRef(null)
   const [headVis, setHeadVis] = useState(false)
   const [filter, setFilter] = useState('all')
+  const [hasFiltered, setHasFiltered] = useState(false)
 
   useEffect(() => {
     const el = headRef.current
@@ -114,12 +119,22 @@ export default function Projects() {
     return () => obs.disconnect()
   }, [])
 
+  const applyFilter = (next) => {
+    setHasFiltered(true)
+    setFilter(next)
+  }
+
+  const featuredCount   = projects.filter((p) => p.featured).length
+  const enterpriseCount = projects.filter((p) => ['school-erp', 'task-app', 'academic-mgmt'].includes(p.key)).length
+  const cloudCount      = projects.filter((p) => ['mspk-cloud', 'auth-service'].includes(p.key)).length
+  const mobileAiCount   = projects.filter((p) => ['cctv-ai', 'dialcare'].includes(p.key)).length
+
   const filteredProjects = projects.filter((p) => {
     if (filter === 'all') return true
     if (filter === 'featured') return p.featured
-    if (filter === 'enterprise') return p.key === 'school-erp' || p.key === 'task-app' || p.key === 'academic-mgmt'
-    if (filter === 'cloud') return p.key === 'mspk-cloud' || p.key === 'auth-service'
-    if (filter === 'mobile-ai') return p.key === 'cctv-ai' || p.key === 'dialcare'
+    if (filter === 'enterprise') return ['school-erp', 'task-app', 'academic-mgmt'].includes(p.key)
+    if (filter === 'cloud') return ['mspk-cloud', 'auth-service'].includes(p.key)
+    if (filter === 'mobile-ai') return ['cctv-ai', 'dialcare'].includes(p.key)
     return true
   })
 
@@ -139,40 +154,40 @@ export default function Projects() {
           <div className="proj-filters">
             <button
               className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
-              onClick={() => setFilter('all')}
+              onClick={() => applyFilter('all')}
             >
               All Systems ({projects.length})
             </button>
             <button
               className={`filter-btn ${filter === 'featured' ? 'active' : ''}`}
-              onClick={() => setFilter('featured')}
+              onClick={() => applyFilter('featured')}
             >
-              Primary Production (3)
+              Primary Production ({featuredCount})
             </button>
             <button
               className={`filter-btn ${filter === 'enterprise' ? 'active' : ''}`}
-              onClick={() => setFilter('enterprise')}
+              onClick={() => applyFilter('enterprise')}
             >
-              Multi-Tenant & ERP
+              Multi-Tenant & ERP ({enterpriseCount})
             </button>
             <button
               className={`filter-btn ${filter === 'cloud' ? 'active' : ''}`}
-              onClick={() => setFilter('cloud')}
+              onClick={() => applyFilter('cloud')}
             >
-              Cloud & Auth Platform
+              Cloud & Auth ({cloudCount})
             </button>
             <button
               className={`filter-btn ${filter === 'mobile-ai' ? 'active' : ''}`}
-              onClick={() => setFilter('mobile-ai')}
+              onClick={() => applyFilter('mobile-ai')}
             >
-              AI & Mobile
+              AI & Mobile ({mobileAiCount})
             </button>
           </div>
         </div>
 
         <div className="projects-grid">
           {filteredProjects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
+            <ProjectCard key={p.id} project={p} index={i} instant={hasFiltered} />
           ))}
         </div>
       </div>
